@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>DormirBien.org</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body{font-family:'Segoe UI', Tahoma;background:#f0f4f8;text-align:center;padding:40px;}
+header{background:#36b9cc;color:white;padding:20px;border-radius:8px;}
+.container{background:white;max-width:700px;margin:40px auto;padding:30px;border-radius:12px;box-shadow:0 5px 15px rgba(0,0,0,0.1);}
+canvas{margin-top:30px;}
+section{margin-top:20px;text-align:left;}
+footer{margin-top:40px;color:#555;}
+</style>
+</head>
+<body>
+<header><h1>DormirBien.org</h1></header>
+
+<div class="container">
+<p>Heures de sommeil moyen selon le temps d’écran le soir :</p>
+<canvas id="sleepChart"></canvas>
+
+<section>
+<h2>Conseils pour un sommeil de qualité :</h2>
+<ul>
+<li>Limiter les écrans 1h avant le coucher.</li>
+<li>Maintenir une chambre sombre et calme.</li>
+<li>Respecter un rythme régulier de sommeil.</li>
+<li>Faire du sport en journée pour mieux dormir la nuit.</li>
+</ul>
+</section>
+</div>
+<footer>Sources : ANSES, Santé Publique France</footer>
+
+<script>
+new Chart(document.getElementById('sleepChart'),{
+type:'bar',
+data:{
+labels:['Peu d’écran (≤1h)','Écran élevé (>3h)'],
+datasets:[{label:'Heures de sommeil/jour',data:[8,6],backgroundColor:['#36b9cc','#ff6384']}]
+},
+options:{
+responsive:true,
+plugins:{legend:{display:false}},
+scales:{y:{beginAtZero:true,title:{display:true,text:'Heures'}}}
+}
+});
+</script>
+</body>
+</html>

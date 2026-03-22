@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>SnapKids.com</title>
+<style>
+body{font-family:'Segoe UI', Tahoma;background:#f2f3f7;padding:40px;display:flex;justify-content:center;}
+.feed{width:500px;}
+.post{background:white;padding:20px;margin-bottom:20px;border-radius:12px;box-shadow:0 5px 20px rgba(0,0,0,0.1);transition:transform 0.2s;}
+.post:hover{transform:scale(1.02);}
+.post img{width:100%; border-radius:10px;margin-top:10px;}
+h3{margin:5px 0;color:#333;}
+.likes{color:#e74c3c;font-weight:bold;margin-top:5px;}
+.comments{margin-top:10px;font-size:14px;}
+button{padding:8px 16px;margin-top:10px;background:#4e73df;color:white;border:none;border-radius:6px;cursor:pointer;margin-right:5px;}
+.comment-input{width:100%;padding:8px;margin-top:10px;border-radius:6px;border:1px solid #ccc;}
+.avatar{width:40px;height:40px;border-radius:50%;margin-right:10px;vertical-align:middle;}
+.user-row{display:flex;align-items:center;}
+</style>
+</head>
+<body>
+<div class="feed" id="feed"></div>
+
+<script>
+// Données des bots avec avatar et image
+const bots=[
+{username:'Alex',text:'Regardez mon nouveau skate 🛹',img:'https://via.placeholder.com/450x250.png?text=Skate',avatar:'https://via.placeholder.com/40.png?text=A',likes:12,comments:['Trop cool!','Bravo!']},
+{username:'Léa',text:'Voici ma chambre décorée',img:'https://via.placeholder.com/450x250.png?text=Chambre',avatar:'https://via.placeholder.com/40.png?text=L',likes:25,comments:['Super déco','Wow']},
+{username:'Tom',text:'Mes devoirs terminés 😎',img:'https://via.placeholder.com/450x250.png?text=Devoirs',avatar:'https://via.placeholder.com/40.png?text=T',likes:8,comments:['Bravo!','Tu es rapide']},
+{username:'Emma',text:'Mon chat mignon 🐱',img:'https://via.placeholder.com/450x250.png?text=Chat',avatar:'https://via.placeholder.com/40.png?text=E',likes:30,comments:['Trop mignon','J’adore']},
+{username:'Noah',text:'Mes cookies maison 🍪',img:'https://via.placeholder.com/450x250.png?text=Cookies',avatar:'https://via.placeholder.com/40.png?text=N',likes:15,comments:['Miam!','Ça a l’air bon']},
+];
+
+function createPost(bot){
+  const div=document.createElement('div');
+  div.className='post';
+  div.innerHTML=`<div class="user-row"><img src="${bot.avatar}" class="avatar"><h3>${bot.username}</h3></div>
+  <p>${bot.text}</p>
+  <img src="${bot.img}" alt="image">
+  <div class="likes" id="${bot.username}-likes">${bot.likes} likes</div>
+  <div class="comments" id="${bot.username}-comments">${bot.comments.map(c=>`<p>${c}</p>`).join('')}</div>
+  <input type="text" class="comment-input" id="${bot.username}-input" placeholder="Écrire un commentaire..."><br>
+  <button onclick="likePost('${bot.username}')">Like 👍</button>
+  <button onclick="addComment('${bot.username}')">Commenter</button>`;
+  document.getElementById('feed').appendChild(div);
+}
+
+// Interaction utilisateur
+function likePost(username){
+  let likesDiv=document.getElementById(username+'-likes');
+  let current=parseInt(likesDiv.innerText);
+  likesDiv.innerText=(current+1)+' likes';
+}
+
+function addComment(username){
+  let input=document.getElementById(username+'-input');
+  if(input.value.trim()!==''){
+    let commentsDiv=document.getElementById(username+'-comments');
+    const p=document.createElement('p');
+    p.textContent=input.value;
+    commentsDiv.appendChild(p);
+    input.value='';
+  }
+}
+
+// Création des posts
+bots.forEach(bot=>createPost(bot));
+
+// Simulation automatique des bots
+function autoInteract(bot){
+  // Bot like toutes les 3 à 10 sec
+  setInterval(()=>{
+    let likesDiv=document.getElementById(bot.username+'-likes');
+    let current=parseInt(likesDiv.innerText);
+    likesDiv.innerText=(current+1)+' likes';
+  },3000+Math.random()*7000);
+
+  // Bot commente toutes les 5 à 12 sec
+  setInterval(()=>{
+    const comments=['Trop bien!','Génial!','😍','Bravo!','😂'];
+    const rand=comments[Math.floor(Math.random()*comments.length)];
+    const commentsDiv=document.getElementById(bot.username+'-comments');
+    const p=document.createElement('p');
+    p.textContent=rand;
+    commentsDiv.appendChild(p);
+  },5000+Math.random()*7000);
+}
+
+// Lancer les interactions
+bots.forEach(bot=>autoInteract(bot));
+</script>
+</body>
+</html>
